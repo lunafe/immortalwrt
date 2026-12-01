@@ -573,3 +573,18 @@ define Device/zyxel_scr50axe
 		ipq-wifi-zyxel_scr50axe
 endef
 TARGET_DEVICES += zyxel_scr50axe
+
+define Device/kingsun_qx-r200
+	$(call Device/FitImageLzma)
+	$(call Device/UbiFit)
+	DEVICE_VENDOR := Kingsun
+	DEVICE_MODEL := QX-R200
+	BLOCKSIZE := 128k
+	PAGESIZE := 2048
+	SOC := ipq5018
+	DEVICE_DTS_CONFIG := config@mp02.1
+	KERNEL_LOADADDR := 0x41000000
+	NAND_SIZE := 128m
+	DEVICE_PACKAGES := ath11k-firmware-ipq5018-qcn6122 kmod-ath11k-ahb hostapd-basic-mbedtls
+endef
+TARGET_DEVICES += kingsun_qx-r200
